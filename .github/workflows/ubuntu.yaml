@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow
+
+# make sure the lib works in a regular runner when sink 'none' is set
+
+name: ubuntu-runner
+env:
+  CARGO_TERM_COLOR: always
+
+# read-only repo token, no access to secrets
+permissions:
+  contents: read
+
+# no access to secrets
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  ubuntu-runner:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Setup node
+        uses: actions/setup-node@v6
+
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Install Deps
+        run: npm install
+
+      # check sinkId: none works
+      - name: Test
+        run: npm run test
+
